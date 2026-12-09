@@ -524,7 +524,11 @@ async function deleteRegistration(id) {
   }
 
 }
-
+displaySuccess(
+  name,
+  "+" + phone,
+  talent === "Other" ? otherTalent : talent
+);
 
 // SEARCH AND REFRESH
 
