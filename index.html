@@ -1,0 +1,911 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University Talent Registration</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #1c2940;
+}
+
+header {
+    background: #142b50;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+.container {
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.07);
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #142b50;
+}
+
+p.description {
+    color: #68758a;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+label {
+    display: block;
+    margin: 17px 0 8px;
+    font-weight: 600;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccd4e0;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #2463b5;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 17px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.primary {
+    background: #174ea6;
+    color: white;
+}
+
+.google {
+    background: white;
+    color: #333;
+    border: 1px solid #ccc;
+}
+
+.danger {
+    background: #dc3545;
+    color: white;
+}
+
+.secondary {
+    background: #eaf0f9;
+    color: #142b50;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.message {
+    display: none;
+    padding: 14px;
+    margin-top: 17px;
+    border-radius: 7px;
+    background: #e4f7eb;
+    color: #16743a;
+    line-height: 1.5;
+}
+
+.error {
+    background: #ffe5e5;
+    color: #a00000;
+}
+
+.account {
+    padding: 15px;
+    background: #f1f5fb;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.loading {
+    text-align: center;
+    padding: 15px;
+    color: #174ea6;
+}
+
+@media(max-width:600px) {
+    .container {
+        margin: 15px auto;
+    }
+
+    .card {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>University Talent Registration</h1>
+    <p>Showcase your talent. Become part of the performance.</p>
+</header>
+
+<div class="container">
+
+<!-- REGISTRATION PAGE -->
+
+<div class="card hidden" id="registrationPage">
+
+    <h2>Performer Registration</h2>
+
+    <p class="description">
+        Enter your name and select your talent to register
+        for university performances.
+    </p>
+
+    <form id="registrationForm">
+
+        <label for="name">Your Name</label>
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter your full name"
+            maxlength="100"
+            required
+        >
+
+        <label for="talent">Select Your Talent</label>
+
+        <select id="talent" required>
+            <option value="">Choose your talent</option>
+            <option>Singing</option>
+            <option>Comedy</option>
+            <option>Dancing</option>
+            <option>Poetry</option>
+            <option>Acting</option>
+            <option>Rap</option>
+            <option>Spoken Word</option>
+            <option>Instrumental Music</option>
+            <option>Cultural Performance</option>
+            <option>Other</option>
+        </select>
+
+        <div id="otherContainer" class="hidden">
+            <label for="otherTalent">Specify Your Talent</label>
+            <input
+                type="text"
+                id="otherTalent"
+                placeholder="Enter your talent"
+                maxlength="100"
+            >
+        </div>
+
+        <button class="primary" type="submit" id="submitBtn">
+            Submit Registration
+        </button>
+
+    </form>
+
+    <div id="googleSection" class="hidden">
+
+        <p class="description" style="margin-top:20px">
+            Please sign in with Google to save your registration.
+            Your Google email will automatically be collected.
+        </p>
+
+        <button class="google" id="googleLogin">
+            🌐 Continue with Google
+        </button>
+
+    </div>
+
+    <div id="registrationMessage" class="message"></div>
+
+</div>
+
+
+<!-- USER DASHBOARD -->
+
+<div class="card hidden" id="dashboard">
+
+    <h2>My Registration</h2>
+
+    <div class="account">
+
+        <p><strong>Google Email:</strong></p>
+        <p id="userEmail"></p>
+
+    </div>
+
+    <form id="editForm">
+
+        <label for="editName">Performer Name</label>
+
+        <input
+            type="text"
+            id="editName"
+            maxlength="100"
+            required
+        >
+
+        <label for="editTalent">Talent</label>
+
+        <select id="editTalent" required>
+            <option>Singing</option>
+            <option>Comedy</option>
+            <option>Dancing</option>
+            <option>Poetry</option>
+            <option>Acting</option>
+            <option>Rap</option>
+            <option>Spoken Word</option>
+            <option>Instrumental Music</option>
+            <option>Cultural Performance</option>
+            <option>Other</option>
+        </select>
+
+        <div id="editOtherContainer" class="hidden">
+            <label for="editOther">Specify Your Talent</label>
+            <input
+                type="text"
+                id="editOther"
+                maxlength="100"
+            >
+        </div>
+
+        <button class="primary" type="submit" id="saveBtn">
+            Save Changes
+        </button>
+
+    </form>
+
+    <div id="dashboardMessage" class="message"></div>
+
+    <button class="danger" id="deleteBtn">
+        Delete Registration
+    </button>
+
+    <button class="secondary" id="logoutBtn">
+        Logout
+    </button>
+
+</div>
+
+<div id="loading" class="loading">
+    Loading system...
+</div>
+
+</div>
+
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    setPersistence,
+    browserLocalPersistence,
+    onAuthStateChanged,
+    signOut
+}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    deleteDoc,
+    runTransaction
+}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+
+/* =================================
+   FIREBASE CONFIGURATION
+================================= */
+javascript
+const firebaseConfig = {
+    apiKey: "AIzaSyAGYva9Y7VhynSlcclsZYAsAYL4kDExM2U",
+    authDomain: "jamal-multisystem-managment.firebaseapp.com",
+    projectId: "jamal-multisystem-managment",
+    storageBucket: "jamal-multisystem-managment.firebasestorage.app",
+    messagingSenderId: "59322369550",
+    appId: "1:59322369550:web:aefc7c08b98056fa9d9e5f",
+    measurementId: "G-7RFY4ZX0T0"
+};
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const db = getFirestore(app);
+
+const googleProvider = new GoogleAuthProvider();
+
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+let pendingRegistration = null;
+
+
+/* =================================
+   INITIALIZE LOGIN PERSISTENCE
+================================= */
+
+await setPersistence(auth, browserLocalPersistence);
+
+
+/* =================================
+   MESSAGES
+================================= */
+
+function message(id, text, error = false) {
+
+    const element = $(id);
+
+    element.textContent = text;
+
+    element.classList.toggle("error", error);
+
+    element.style.display = "block";
+}
+
+function clearMessage(id) {
+    $(id).style.display = "none";
+}
+
+
+/* =================================
+   PAGE CONTROL
+================================= */
+
+function showRegistration() {
+
+    $("loading").classList.add("hidden");
+
+    $("dashboard").classList.add("hidden");
+
+    $("registrationPage").classList.remove("hidden");
+}
+
+function showDashboard() {
+
+    $("loading").classList.add("hidden");
+
+    $("registrationPage").classList.add("hidden");
+
+    $("dashboard").classList.remove("hidden");
+}
+
+
+/* =================================
+   TALENT SELECTION
+================================= */
+
+$("talent").addEventListener("change", () => {
+
+    const other = $("talent").value === "Other";
+
+    $("otherContainer").classList.toggle("hidden", !other);
+
+    $("otherTalent").required = other;
+
+});
+
+$("editTalent").addEventListener("change", () => {
+
+    const other = $("editTalent").value === "Other";
+
+    $("editOtherContainer").classList.toggle("hidden", !other);
+
+    $("editOther").required = other;
+
+});
+
+
+/* =================================
+   SUBMIT REGISTRATION
+================================= */
+
+$("registrationForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    clearMessage("registrationMessage");
+
+    const name = $("name").value.trim();
+
+    const talent = $("talent").value;
+
+    const otherTalent = $("otherTalent").value.trim();
+
+    if (!name || !talent) {
+        message(
+            "registrationMessage",
+            "Please enter your name and select your talent.",
+            true
+        );
+        return;
+    }
+
+    if (talent === "Other" && !otherTalent) {
+        message(
+            "registrationMessage",
+            "Please specify your talent.",
+            true
+        );
+        return;
+    }
+
+    pendingRegistration = {
+        name,
+        talent,
+        otherTalent: talent === "Other" ? otherTalent : ""
+    };
+
+    if (auth.currentUser) {
+
+        await saveRegistration(auth.currentUser);
+
+    } else {
+
+        $("googleSection").classList.remove("hidden");
+
+        message(
+            "registrationMessage",
+            "Your details are ready. Continue with Google to complete registration."
+        );
+
+    }
+
+});
+
+
+/* =================================
+   GOOGLE AUTHENTICATION
+================================= */
+
+$("googleLogin").addEventListener("click", async () => {
+
+    const button = $("googleLogin");
+
+    button.disabled = true;
+
+    button.textContent = "Connecting to Google...";
+
+    try {
+
+        const result = await signInWithPopup(auth, googleProvider);
+
+        const user = result.user;
+
+        if (!user.email) {
+            throw new Error("Your Google account did not provide an email.");
+        }
+
+        if (pendingRegistration) {
+
+            await saveRegistration(user);
+
+        } else {
+
+            await loadRegistration(user);
+
+        }
+
+    } catch (error) {
+
+        message(
+            "registrationMessage",
+            "Google login failed: " + error.message,
+            true
+        );
+
+    } finally {
+
+        button.disabled = false;
+
+        button.textContent = "🌐 Continue with Google";
+
+    }
+
+});
+
+
+/* =================================
+   REGISTRATION DATABASE
+   EMAIL IS THE DOCUMENT KEY
+================================= */
+
+function registrationRef(user) {
+
+    const email = user.email.toLowerCase();
+
+    return doc(db, "registrations", email);
+
+}
+
+
+/* =================================
+   SAVE NEW REGISTRATION
+================================= */
+
+async function saveRegistration(user) {
+
+    if (!pendingRegistration) return;
+
+    try {
+
+        const data = {
+            name: pendingRegistration.name,
+            talent: pendingRegistration.talent,
+            otherTalent: pendingRegistration.otherTalent,
+            email: user.email.toLowerCase(),
+            uid: user.uid,
+            createdAt: new Date().toISOString()
+        };
+
+        const ref = registrationRef(user);
+
+        await runTransaction(db, async transaction => {
+
+            const existing = await transaction.get(ref);
+
+            if (existing.exists()) {
+
+                throw new Error("ALREADY_REGISTERED");
+
+            }
+
+            transaction.set(ref, data);
+
+        });
+
+        pendingRegistration = null;
+
+        $("googleSection").classList.add("hidden");
+
+        message(
+            "registrationMessage",
+            "Successfully registered! Welcome to the university performance system."
+        );
+
+        await loadRegistration(user);
+
+    } catch (error) {
+
+        if (error.message === "ALREADY_REGISTERED") {
+
+            pendingRegistration = null;
+
+            message(
+                "registrationMessage",
+                "This Google email is already registered. Opening your dashboard."
+            );
+
+            await loadRegistration(user);
+
+        } else {
+
+            message(
+                "registrationMessage",
+                "Unable to save registration: " + error.message,
+                true
+            );
+
+        }
+
+    }
+
+}
+
+
+/* =================================
+   LOAD REGISTRATION
+================================= */
+
+async function loadRegistration(user) {
+
+    try {
+
+        const ref = registrationRef(user);
+
+        const snapshot = await getDoc(ref);
+
+        if (snapshot.exists()) {
+
+            const data = snapshot.data();
+
+            if (data.uid !== user.uid) {
+                throw new Error("Account ownership verification failed.");
+            }
+
+            currentUser = user;
+
+            $("userEmail").textContent = user.email;
+
+            $("editName").value = data.name;
+
+            $("editTalent").value = data.talent;
+
+            $("editOther").value = data.otherTalent || "";
+
+            const isOther = data.talent === "Other";
+
+            $("editOtherContainer").classList.toggle(
+                "hidden",
+                !isOther
+            );
+
+            $("editOther").required = isOther;
+
+            showDashboard();
+
+        } else {
+
+            currentUser = user;
+
+            $("googleSection").classList.remove("hidden");
+
+            showRegistration();
+
+            message(
+                "registrationMessage",
+                "Your Google account is connected. Enter your name and talent to register."
+            );
+
+        }
+
+    } catch (error) {
+
+        showRegistration();
+
+        message(
+            "registrationMessage",
+            "Unable to load registration: " + error.message,
+            true
+        );
+
+    }
+
+}
+
+
+/* =================================
+   EDIT REGISTRATION
+================================= */
+
+$("editForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (!currentUser) return;
+
+    const name = $("editName").value.trim();
+
+    const talent = $("editTalent").value;
+
+    const otherTalent = $("editOther").value.trim();
+
+    if (!name || !talent) {
+
+        message(
+            "dashboardMessage",
+            "Complete all required fields.",
+            true
+        );
+
+        return;
+
+    }
+
+    if (talent === "Other" && !otherTalent) {
+
+        message(
+            "dashboardMessage",
+            "Please specify your talent.",
+            true
+        );
+
+        return;
+
+    }
+
+    const button = $("saveBtn");
+
+    button.disabled = true;
+
+    try {
+
+        const ref = registrationRef(currentUser);
+
+        await runTransaction(db, async transaction => {
+
+            const snapshot = await transaction.get(ref);
+
+            if (!snapshot.exists()) {
+                throw new Error("Registration not found.");
+            }
+
+            if (snapshot.data().uid !== currentUser.uid) {
+                throw new Error("You cannot edit another user's registration.");
+            }
+
+            transaction.update(ref, {
+                name,
+                talent,
+                otherTalent: talent === "Other" ? otherTalent : ""
+            });
+
+        });
+
+        message(
+            "dashboardMessage",
+            "Your registration has been successfully updated."
+        );
+
+    } catch (error) {
+
+        message(
+            "dashboardMessage",
+            error.message,
+            true
+        );
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+});
+
+
+/* =================================
+   DELETE REGISTRATION
+================================= */
+
+$("deleteBtn").addEventListener("click", async () => {
+
+    if (!currentUser) return;
+
+    const confirmed = confirm(
+        "Are you sure you want to permanently delete your registration?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+
+        const ref = registrationRef(currentUser);
+
+        await runTransaction(db, async transaction => {
+
+            const snapshot = await transaction.get(ref);
+
+            if (!snapshot.exists()) return;
+
+            if (snapshot.data().uid !== currentUser.uid) {
+                throw new Error("You cannot delete another user's registration.");
+            }
+
+            transaction.delete(ref);
+
+        });
+
+        await signOut(auth);
+
+        pendingRegistration = null;
+
+        $("registrationForm").reset();
+
+        $("otherContainer").classList.add("hidden");
+
+        showRegistration();
+
+        message(
+            "registrationMessage",
+            "Your registration has been successfully deleted. You can register again."
+        );
+
+    } catch (error) {
+
+        message(
+            "dashboardMessage",
+            "Deletion failed: " + error.message,
+            true
+        );
+
+    }
+
+});
+
+
+/* =================================
+   LOGOUT
+================================= */
+
+$("logoutBtn").addEventListener("click", async () => {
+
+    try {
+
+        await signOut(auth);
+
+        pendingRegistration = null;
+
+        showRegistration();
+
+    } catch (error) {
+
+        message(
+            "dashboardMessage",
+            error.message,
+            true
+        );
+
+    }
+
+});
+
+
+/* =================================
+   AUTOMATIC LOGIN RESTORATION
+================================= */
+
+onAuthStateChanged(auth, async user => {
+
+    if (user) {
+
+        await loadRegistration(user);
+
+    } else {
+
+        currentUser = null;
+
+        showRegistration();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
