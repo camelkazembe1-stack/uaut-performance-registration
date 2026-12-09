@@ -87,6 +87,22 @@ Submit registration
 
 <div id="registrationMessage" class="message" role="status"></div>
 
+<div id="successScreen" class="card hidden">
+  <h2 style="color:green;">✓ Successfully Submitted!</h2>
+
+  <p>Your registration has been saved successfully.</p>
+
+  <div class="stats">
+    <p><strong>Username:</strong> <span id="successName"></span></p>
+    <p><strong>Phone:</strong> <span id="successPhone"></span></p>
+    <p><strong>Talent:</strong> <span id="successTalent"></span></p>
+    <p><strong>Status:</strong> <span id="successStatus">Submitted</span></p>
+  </div>
+
+  <button id="editMySubmission" class="primary">Edit My Submission</button>
+  <button id="deleteMySubmission" class="danger">Delete My Submission</button>
+</div>
+
 </section>
 
 
@@ -396,6 +412,17 @@ async function loadRegistrations() {
 
 }
 
+function displaySuccess(name, phone, talent) {
+
+  document.getElementById("registrationCard").classList.add("hidden");
+
+  document.getElementById("successScreen").classList.remove("hidden");
+
+  document.getElementById("successName").textContent = name;
+  document.getElementById("successPhone").textContent = phone;
+  document.getElementById("successTalent").textContent = talent;
+  document.getElementById("successStatus").textContent = "Submitted";
+}
 
 // DISPLAY REGISTRATIONS
 
