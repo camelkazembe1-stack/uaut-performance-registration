@@ -44,11 +44,11 @@ header h1 {
 }
 
 h2 {
-    margin-bottom: 20px;
+    margin-bottom: 15px;
     color: #142b50;
 }
 
-p.description {
+.description {
     color: #68758a;
     margin-bottom: 20px;
     line-height: 1.5;
@@ -122,6 +122,7 @@ button:disabled {
     background: #e4f7eb;
     color: #16743a;
     line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 .error {
@@ -136,12 +137,6 @@ button:disabled {
     margin-bottom: 20px;
     line-height: 1.8;
     overflow-wrap: anywhere;
-}
-
-.loading {
-    text-align: center;
-    padding: 15px;
-    color: #174ea6;
 }
 
 @media(max-width:600px) {
@@ -165,9 +160,9 @@ button:disabled {
 
 <div class="container">
 
-<!-- REGISTRATION PAGE -->
+<!-- REGISTRATION -->
 
-<div class="card hidden" id="registrationPage">
+<div class="card" id="registrationPage">
 
     <h2>Performer Registration</h2>
 
@@ -205,13 +200,16 @@ button:disabled {
         </select>
 
         <div id="otherContainer" class="hidden">
+
             <label for="otherTalent">Specify Your Talent</label>
+
             <input
                 type="text"
                 id="otherTalent"
                 placeholder="Enter your talent"
                 maxlength="100"
             >
+
         </div>
 
         <button class="primary" type="submit" id="submitBtn">
@@ -223,12 +221,11 @@ button:disabled {
     <div id="googleSection" class="hidden">
 
         <p class="description" style="margin-top:20px">
-            Please sign in with Google to save your registration.
-            Your Google email will automatically be collected.
+            Continue with Google to complete your registration.
         </p>
 
         <button class="google" id="googleLogin">
-            🌐 Continue with Google
+            Continue with Google
         </button>
 
     </div>
@@ -238,17 +235,15 @@ button:disabled {
 </div>
 
 
-<!-- USER DASHBOARD -->
+<!-- DASHBOARD -->
 
 <div class="card hidden" id="dashboard">
 
     <h2>My Registration</h2>
 
     <div class="account">
-
-        <p><strong>Google Email:</strong></p>
+        <strong>Google Email:</strong>
         <p id="userEmail"></p>
-
     </div>
 
     <form id="editForm">
@@ -278,12 +273,11 @@ button:disabled {
         </select>
 
         <div id="editOtherContainer" class="hidden">
+
             <label for="editOther">Specify Your Talent</label>
-            <input
-                type="text"
-                id="editOther"
-                maxlength="100"
-            >
+
+            <input type="text" id="editOther" maxlength="100">
+
         </div>
 
         <button class="primary" type="submit" id="saveBtn">
@@ -302,10 +296,6 @@ button:disabled {
         Logout
     </button>
 
-</div>
-
-<div id="loading" class="loading">
-    Loading system...
 </div>
 
 </div>
@@ -331,17 +321,13 @@ import {
     getFirestore,
     doc,
     getDoc,
-    setDoc,
-    deleteDoc,
     runTransaction
 }
 from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 
-/* =================================
-   FIREBASE CONFIGURATION
-================================= */
-javascript
+/* FIREBASE CONFIGURATION */
+
 const firebaseConfig = {
     apiKey: "AIzaSyAGYva9Y7VhynSlcclsZYAsAYL4kDExM2U",
     authDomain: "jamal-multisystem-managment.firebaseapp.com",
@@ -351,6 +337,7 @@ const firebaseConfig = {
     appId: "1:59322369550:web:aefc7c08b98056fa9d9e5f",
     measurementId: "G-7RFY4ZX0T0"
 };
+
 const app = initializeApp(firebaseConfig);
 
 const auth = getAuth(app);
@@ -365,18 +352,9 @@ let currentUser = null;
 let pendingRegistration = null;
 
 
-/* =================================
-   INITIALIZE LOGIN PERSISTENCE
-================================= */
+/* MESSAGES */
 
-await setPersistence(auth, browserLocalPersistence);
-
-
-/* =================================
-   MESSAGES
-================================= */
-
-function message(id, text, error = false) {
+function showMessage(id, text, error = false) {
 
     const element = $(id);
 
@@ -392,32 +370,39 @@ function clearMessage(id) {
 }
 
 
-/* =================================
-   PAGE CONTROL
-================================= */
+/* PAGE CONTROL */
 
 function showRegistration() {
-
-    $("loading").classList.add("hidden");
 
     $("dashboard").classList.add("hidden");
 
     $("registrationPage").classList.remove("hidden");
+
 }
 
 function showDashboard() {
 
-    $("loading").classList.add("hidden");
-
     $("registrationPage").classList.add("hidden");
 
     $("dashboard").classList.remove("hidden");
+
 }
 
 
-/* =================================
-   TALENT SELECTION
-================================= */
+/* DATABASE REFERENCE */
+
+function registrationRef(user) {
+
+    return doc(
+        db,
+        "registrations",
+        user.email.toLowerCase()
+    );
+
+}
+
+
+/* TALENT SELECTION */
 
 $("talent").addEventListener("change", () => {
 
@@ -440,9 +425,7 @@ $("editTalent").addEventListener("change", () => {
 });
 
 
-/* =================================
-   SUBMIT REGISTRATION
-================================= */
+/* REGISTRATION FORM */
 
 $("registrationForm").addEventListener("submit", async event => {
 
@@ -457,20 +440,24 @@ $("registrationForm").addEventListener("submit", async event => {
     const otherTalent = $("otherTalent").value.trim();
 
     if (!name || !talent) {
-        message(
+
+        showMessage(
             "registrationMessage",
             "Please enter your name and select your talent.",
             true
         );
+
         return;
     }
 
     if (talent === "Other" && !otherTalent) {
-        message(
+
+        showMessage(
             "registrationMessage",
             "Please specify your talent.",
             true
         );
+
         return;
     }
 
@@ -488,9 +475,9 @@ $("registrationForm").addEventListener("submit", async event => {
 
         $("googleSection").classList.remove("hidden");
 
-        message(
+        showMessage(
             "registrationMessage",
-            "Your details are ready. Continue with Google to complete registration."
+            "Your details are ready. Continue with Google."
         );
 
     }
@@ -498,9 +485,7 @@ $("registrationForm").addEventListener("submit", async event => {
 });
 
 
-/* =================================
-   GOOGLE AUTHENTICATION
-================================= */
+/* GOOGLE LOGIN */
 
 $("googleLogin").addEventListener("click", async () => {
 
@@ -508,7 +493,7 @@ $("googleLogin").addEventListener("click", async () => {
 
     button.disabled = true;
 
-    button.textContent = "Connecting to Google...";
+    button.textContent = "Connecting...";
 
     try {
 
@@ -517,7 +502,7 @@ $("googleLogin").addEventListener("click", async () => {
         const user = result.user;
 
         if (!user.email) {
-            throw new Error("Your Google account did not provide an email.");
+            throw new Error("Google email was not provided.");
         }
 
         if (pendingRegistration) {
@@ -532,7 +517,7 @@ $("googleLogin").addEventListener("click", async () => {
 
     } catch (error) {
 
-        message(
+        showMessage(
             "registrationMessage",
             "Google login failed: " + error.message,
             true
@@ -542,30 +527,14 @@ $("googleLogin").addEventListener("click", async () => {
 
         button.disabled = false;
 
-        button.textContent = "🌐 Continue with Google";
+        button.textContent = "Continue with Google";
 
     }
 
 });
 
 
-/* =================================
-   REGISTRATION DATABASE
-   EMAIL IS THE DOCUMENT KEY
-================================= */
-
-function registrationRef(user) {
-
-    const email = user.email.toLowerCase();
-
-    return doc(db, "registrations", email);
-
-}
-
-
-/* =================================
-   SAVE NEW REGISTRATION
-================================= */
+/* SAVE REGISTRATION */
 
 async function saveRegistration(user) {
 
@@ -589,9 +558,7 @@ async function saveRegistration(user) {
             const existing = await transaction.get(ref);
 
             if (existing.exists()) {
-
                 throw new Error("ALREADY_REGISTERED");
-
             }
 
             transaction.set(ref, data);
@@ -602,7 +569,7 @@ async function saveRegistration(user) {
 
         $("googleSection").classList.add("hidden");
 
-        message(
+        showMessage(
             "registrationMessage",
             "Successfully registered! Welcome to the university performance system."
         );
@@ -615,18 +582,18 @@ async function saveRegistration(user) {
 
             pendingRegistration = null;
 
-            message(
+            showMessage(
                 "registrationMessage",
-                "This Google email is already registered. Opening your dashboard."
+                "This email is already registered. Opening your dashboard."
             );
 
             await loadRegistration(user);
 
         } else {
 
-            message(
+            showMessage(
                 "registrationMessage",
-                "Unable to save registration: " + error.message,
+                "Registration failed: " + error.message,
                 true
             );
 
@@ -637,9 +604,7 @@ async function saveRegistration(user) {
 }
 
 
-/* =================================
-   LOAD REGISTRATION
-================================= */
+/* LOAD REGISTRATION */
 
 async function loadRegistration(user) {
 
@@ -654,7 +619,7 @@ async function loadRegistration(user) {
             const data = snapshot.data();
 
             if (data.uid !== user.uid) {
-                throw new Error("Account ownership verification failed.");
+                throw new Error("Account verification failed.");
             }
 
             currentUser = user;
@@ -682,13 +647,13 @@ async function loadRegistration(user) {
 
             currentUser = user;
 
-            $("googleSection").classList.remove("hidden");
-
             showRegistration();
 
-            message(
+            $("googleSection").classList.remove("hidden");
+
+            showMessage(
                 "registrationMessage",
-                "Your Google account is connected. Enter your name and talent to register."
+                "Your Google account is connected. Complete your registration."
             );
 
         }
@@ -697,7 +662,7 @@ async function loadRegistration(user) {
 
         showRegistration();
 
-        message(
+        showMessage(
             "registrationMessage",
             "Unable to load registration: " + error.message,
             true
@@ -708,9 +673,7 @@ async function loadRegistration(user) {
 }
 
 
-/* =================================
-   EDIT REGISTRATION
-================================= */
+/* EDIT REGISTRATION */
 
 $("editForm").addEventListener("submit", async event => {
 
@@ -724,11 +687,11 @@ $("editForm").addEventListener("submit", async event => {
 
     const otherTalent = $("editOther").value.trim();
 
-    if (!name || !talent) {
+    if (!name || !talent || (talent === "Other" && !otherTalent)) {
 
-        message(
+        showMessage(
             "dashboardMessage",
-            "Complete all required fields.",
+            "Please complete all required fields.",
             true
         );
 
@@ -736,21 +699,7 @@ $("editForm").addEventListener("submit", async event => {
 
     }
 
-    if (talent === "Other" && !otherTalent) {
-
-        message(
-            "dashboardMessage",
-            "Please specify your talent.",
-            true
-        );
-
-        return;
-
-    }
-
-    const button = $("saveBtn");
-
-    button.disabled = true;
+    $("saveBtn").disabled = true;
 
     try {
 
@@ -765,7 +714,7 @@ $("editForm").addEventListener("submit", async event => {
             }
 
             if (snapshot.data().uid !== currentUser.uid) {
-                throw new Error("You cannot edit another user's registration.");
+                throw new Error("Unauthorized.");
             }
 
             transaction.update(ref, {
@@ -776,14 +725,14 @@ $("editForm").addEventListener("submit", async event => {
 
         });
 
-        message(
+        showMessage(
             "dashboardMessage",
             "Your registration has been successfully updated."
         );
 
     } catch (error) {
 
-        message(
+        showMessage(
             "dashboardMessage",
             error.message,
             true
@@ -791,26 +740,22 @@ $("editForm").addEventListener("submit", async event => {
 
     } finally {
 
-        button.disabled = false;
+        $("saveBtn").disabled = false;
 
     }
 
 });
 
 
-/* =================================
-   DELETE REGISTRATION
-================================= */
+/* DELETE REGISTRATION */
 
 $("deleteBtn").addEventListener("click", async () => {
 
     if (!currentUser) return;
 
-    const confirmed = confirm(
+    if (!confirm(
         "Are you sure you want to permanently delete your registration?"
-    );
-
-    if (!confirmed) return;
+    )) return;
 
     try {
 
@@ -823,14 +768,12 @@ $("deleteBtn").addEventListener("click", async () => {
             if (!snapshot.exists()) return;
 
             if (snapshot.data().uid !== currentUser.uid) {
-                throw new Error("You cannot delete another user's registration.");
+                throw new Error("Unauthorized.");
             }
 
             transaction.delete(ref);
 
         });
-
-        await signOut(auth);
 
         pendingRegistration = null;
 
@@ -838,16 +781,18 @@ $("deleteBtn").addEventListener("click", async () => {
 
         $("otherContainer").classList.add("hidden");
 
+        await signOut(auth);
+
         showRegistration();
 
-        message(
+        showMessage(
             "registrationMessage",
-            "Your registration has been successfully deleted. You can register again."
+            "Your registration has been deleted successfully. You can register again."
         );
 
     } catch (error) {
 
-        message(
+        showMessage(
             "dashboardMessage",
             "Deletion failed: " + error.message,
             true
@@ -858,9 +803,7 @@ $("deleteBtn").addEventListener("click", async () => {
 });
 
 
-/* =================================
-   LOGOUT
-================================= */
+/* LOGOUT */
 
 $("logoutBtn").addEventListener("click", async () => {
 
@@ -874,7 +817,7 @@ $("logoutBtn").addEventListener("click", async () => {
 
     } catch (error) {
 
-        message(
+        showMessage(
             "dashboardMessage",
             error.message,
             true
@@ -885,23 +828,39 @@ $("logoutBtn").addEventListener("click", async () => {
 });
 
 
-/* =================================
-   AUTOMATIC LOGIN RESTORATION
-================================= */
+/* AUTOMATIC LOGIN RESTORATION */
 
-onAuthStateChanged(auth, async user => {
+setPersistence(auth, browserLocalPersistence)
+.then(() => {
 
-    if (user) {
+    onAuthStateChanged(auth, async user => {
 
-        await loadRegistration(user);
+        if (user) {
 
-    } else {
+            currentUser = user;
 
-        currentUser = null;
+            await loadRegistration(user);
 
-        showRegistration();
+        } else {
 
-    }
+            currentUser = null;
+
+            showRegistration();
+
+        }
+
+    });
+
+})
+.catch(error => {
+
+    showRegistration();
+
+    showMessage(
+        "registrationMessage",
+        "Authentication initialization failed: " + error.message,
+        true
+    );
 
 });
 
