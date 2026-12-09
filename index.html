@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,440 +7,152 @@
 <title>University Talent Registration</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f6fb;
-  color: #1c2940;
-}
-
-header {
-  background: #142b50;
-  color: white;
-  text-align: center;
-  padding: 32px 15px;
-}
-
-header h1 {
-  margin: 0 0 10px;
-}
-
-.container {
-  max-width: 760px;
-  margin: 32px auto;
-  padding: 15px;
-}
-
-.card {
-  background: white;
-  padding: 28px;
-  border-radius: 12px;
-  box-shadow: 0 5px 25px #0000000c;
-  margin-bottom: 18px;
-}
-
-h2 {
-  color: #142b50;
-  margin: 0 0 12px;
-}
-
-.description {
-  color: #68758a;
-  line-height: 1.5;
-  margin-bottom: 18px;
-}
-
-label {
-  display: block;
-  margin: 16px 0 7px;
-  font-weight: 600;
-}
-
-input, select {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #ccd4e0;
-  border-radius: 7px;
-  font-size: 15px;
-}
-
-input:focus, select:focus {
-  outline: 2px solid #9bbcf0;
-  border-color: #2463b5;
-}
-
-button {
-  padding: 13px 16px;
-  border: 0;
-  border-radius: 7px;
-  cursor: pointer;
-  font-size: 15px;
-  font-weight: bold;
-  margin-top: 16px;
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.primary {
-  background: #174ea6;
-  color: white;
-}
-
-.secondary {
-  background: #eaf0f9;
-  color: #142b50;
-}
-
-.danger {
-  background: #b42332;
-  color: white;
-}
-
-.full {
-  width: 100%;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.message {
-  display: none;
-  padding: 13px;
-  margin-top: 16px;
-  border-radius: 7px;
-  background: #e4f7eb;
-  color: #16743a;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.error {
-  background: #ffe5e5;
-  color: #a00000;
-}
-
-.admin-tools {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.admin-tools input {
-  flex: 1;
-  min-width: 180px;
-}
-
-.stats {
-  background: #f1f5fb;
-  border-radius: 8px;
-  padding: 14px;
-  margin: 16px 0;
-}
-
-.table-wrap {
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 15px;
-}
-
-th, td {
-  text-align: left;
-  padding: 11px;
-  border-bottom: 1px solid #e5eaf1;
-  white-space: nowrap;
-}
-
-th {
-  background: #f1f5fb;
-}
-
-.footer {
-  text-align: center;
-  color: #68758a;
-  padding: 10px;
-  font-size: 13px;
-}
-
-@media(max-width:600px) {
-  .container {
-    margin: 14px auto;
-  }
-
-  .card {
-    padding: 20px;
-  }
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#1c2940}
+header{background:#142b50;color:white;text-align:center;padding:32px 15px}
+.container{max-width:850px;margin:30px auto;padding:15px}
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 5px 25px #0000000c;margin-bottom:18px}
+h2{color:#142b50}
+label{display:block;margin:16px 0 7px;font-weight:bold}
+input,select{width:100%;padding:13px;border:1px solid #ccd4e0;border-radius:7px;font-size:15px}
+button{padding:13px 16px;border:0;border-radius:7px;cursor:pointer;font-size:15px;font-weight:bold;margin-top:16px}
+button:disabled{opacity:.6;cursor:not-allowed}
+.primary{background:#174ea6;color:white}
+.danger{background:#b42332;color:white}
+.secondary{background:#eaf0f9;color:#142b50}
+.full{width:100%}
+.hidden{display:none!important}
+.message{display:none;padding:13px;margin-top:16px;border-radius:7px;background:#e4f7eb;color:#16743a;line-height:1.5}
+.error{background:#ffe5e5;color:#a00000}
+.stats{background:#f1f5fb;border-radius:8px;padding:14px;margin:16px 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{text-align:left;padding:11px;border-bottom:1px solid #e5eaf1;white-space:nowrap}
+th{background:#f1f5fb}
+.footer{text-align:center;color:#68758a;padding:10px;font-size:13px}
+@media(max-width:600px){.container{margin:14px auto}.card{padding:20px}}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>University Talent Registration</h1>
-  <p>Showcase your talent. Become part of the performance.</p>
+<h1>University Talent Registration</h1>
+<p>Showcase your talent. Become part of the performance.</p>
 </header>
 
 <main class="container">
 
-  <!-- REGISTRATION FORM -->
+<section class="card" id="registrationCard">
 
-  <section class="card" id="registrationCard">
+<h2>Performer Registration</h2>
+<p>Enter your details and select your talent.</p>
 
-    <h2>Performer Registration</h2>
+<form id="registrationForm">
 
-    <p class="description">
-      Enter your details and select your talent to register.
-    </p>
+<label for="name">Full name</label>
+<input id="name" type="text" maxlength="100"
+autocomplete="name" required placeholder="Enter your full name">
 
-    <form id="registrationForm">
+<label for="phone">Phone number</label>
+<input id="phone" type="tel" maxlength="20"
+autocomplete="tel" required placeholder="e.g. 0792867427">
 
-      <label for="name">Full name</label>
-      <input
-        id="name"
-        type="text"
-        maxlength="100"
-        autocomplete="name"
-        required
-        placeholder="Enter your full name"
-      >
+<label for="talent">Select your talent</label>
 
-      <label for="phone">Phone number</label>
-      <input
-        id="phone"
-        type="tel"
-        maxlength="20"
-        autocomplete="tel"
-        required
-        placeholder="e.g. 0792867427"
-      >
+<select id="talent" required>
+<option value="">Choose your talent</option>
+<option>Singing</option>
+<option>Comedy</option>
+<option>Dancing</option>
+<option>Poetry</option>
+<option>Acting</option>
+<option>Rap</option>
+<option>Spoken Word</option>
+<option>Instrumental Music</option>
+<option>Cultural Performance</option>
+<option>Other</option>
+</select>
 
-      <label for="talent">Select your talent</label>
+<div id="otherWrap" class="hidden">
+<label for="otherTalent">Specify your talent</label>
+<input id="otherTalent" maxlength="100">
+</div>
 
-      <select id="talent" required>
-        <option value="">Choose your talent</option>
-        <option value="Singing">Singing</option>
-        <option value="Comedy">Comedy</option>
-        <option value="Dancing">Dancing</option>
-        <option value="Poetry">Poetry</option>
-        <option value="Acting">Acting</option>
-        <option value="Rap">Rap</option>
-        <option value="Spoken Word">Spoken Word</option>
-        <option value="Instrumental Music">Instrumental Music</option>
-        <option value="Cultural Performance">Cultural Performance</option>
-        <option value="Other">Other</option>
-      </select>
+<button class="primary full" id="submitBtn" type="submit">
+Submit registration
+</button>
 
-      <div id="otherWrap" class="hidden">
-        <label for="otherTalent">Specify your talent</label>
-        <input
-          id="otherTalent"
-          type="text"
-          maxlength="100"
-          placeholder="Enter your talent"
-        >
-      </div>
+</form>
 
-      <button
-        class="primary full"
-        id="submitBtn"
-        type="submit"
-      >
-        Submit registration
-      </button>
+<div id="registrationMessage" class="message" role="status"></div>
 
-    </form>
-
-    <div
-      id="registrationMessage"
-      class="message"
-      role="status"
-    ></div>
-
-  </section>
+</section>
 
 
-  <!-- ADMIN LOGIN -->
+<!-- ADMIN DASHBOARD -->
 
-  <section class="card">
+<section class="card hidden" id="adminDashboard">
 
-    <h2>Administrator</h2>
+<h2>Administrator Dashboard</h2>
 
-    <p class="description">
-      Administrator access is restricted to the authorized phone number.
-    </p>
+<p>Welcome, Jamal Said Kazembe.</p>
 
-    <button
-      class="secondary full"
-      id="showAdminLogin"
-      type="button"
-    >
-      Administrator login
-    </button>
+<button class="secondary" id="refreshBtn" type="button">
+Refresh registrations
+</button>
 
-    <div id="adminLogin" class="hidden">
+<button class="danger" id="logoutBtn" type="button">
+Exit dashboard
+</button>
 
-      <label>Administrator phone number</label>
+<div class="stats">
+<strong id="registrationCount">0</strong>
+total registrations
+</div>
 
-      <input
-        type="tel"
-        value="+255792867427"
-        readonly
-      >
+<input id="searchInput" type="search"
+placeholder="Search by name, phone or talent">
 
-      <div id="recaptcha-container"></div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Phone</th>
+<th>Talent</th>
+<th>Registered</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="registrationsBody"></tbody>
+</table>
+</div>
 
-      <button
-        class="primary full"
-        id="sendCodeBtn"
-        type="button"
-      >
-        Send verification code
-      </button>
+<div id="dashboardMessage" class="message" role="status"></div>
 
-      <div id="codeWrap" class="hidden">
+</section>
 
-        <label for="smsCode">SMS verification code</label>
-
-        <input
-          id="smsCode"
-          type="text"
-          inputmode="numeric"
-          autocomplete="one-time-code"
-          placeholder="Enter SMS code"
-        >
-
-        <button
-          class="primary full"
-          id="verifyCodeBtn"
-          type="button"
-        >
-          Verify and open dashboard
-        </button>
-
-      </div>
-
-      <div
-        id="adminLoginMessage"
-        class="message"
-        role="status"
-      ></div>
-
-    </div>
-
-  </section>
-
-
-  <!-- ADMIN DASHBOARD -->
-
-  <section class="card hidden" id="adminDashboard">
-
-    <div class="admin-tools">
-
-      <h2 style="margin:0;flex:1">
-        Registration dashboard
-      </h2>
-
-      <button
-        class="secondary"
-        id="refreshBtn"
-        type="button"
-      >
-        Refresh
-      </button>
-
-      <button
-        class="danger"
-        id="adminLogoutBtn"
-        type="button"
-      >
-        Logout
-      </button>
-
-    </div>
-
-    <div class="stats">
-      <strong id="registrationCount">0</strong>
-      total registrations
-    </div>
-
-    <input
-      id="searchInput"
-      type="search"
-      placeholder="Search by name, phone or talent"
-      aria-label="Search registrations"
-    >
-
-    <div class="table-wrap">
-
-      <table>
-
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Phone</th>
-            <th>Talent</th>
-            <th>Registered</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-
-        <tbody id="registrationsBody"></tbody>
-
-      </table>
-
-    </div>
-
-    <div
-      id="dashboardMessage"
-      class="message"
-      role="status"
-    ></div>
-
-  </section>
-
-  <div class="footer">
-    University Talent Registration
-  </div>
+<div class="footer">University Talent Registration</div>
 
 </main>
 
 
 <script type="module">
 
-import {
-  initializeApp
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
 import {
-  getAuth,
-  RecaptchaVerifier,
-  signInWithPhoneNumber,
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-
-import {
-  getFirestore,
-  collection,
-  doc,
-  setDoc,
-  getDocs,
-  deleteDoc,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+getFirestore,
+doc,
+setDoc,
+getDocs,
+collection,
+deleteDoc,
+serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 
 // FIREBASE CONFIGURATION
@@ -455,93 +168,70 @@ const firebaseConfig = {
 };
 
 
-// ADMINISTRATOR
+// ADMIN DETAILS
 
-const ADMIN_PHONE = "+255792867427";
+const ADMIN_NAME = "Jamal Said Kazembe";
+const ADMIN_PHONE = "255792867427";
 
 
 // INITIALIZE FIREBASE
 
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
 const db = getFirestore(app);
-
-
-// SHORTCUT
 
 const $ = id => document.getElementById(id);
 
-
-// STATE
-
-let confirmationResult = null;
-let recaptchaVerifier = null;
 let allRegistrations = [];
 
 
-// MESSAGE FUNCTIONS
-
-function message(id, text, isError = false) {
-
-  const element = $(id);
-
-  element.textContent = text;
-
-  element.classList.toggle("error", isError);
-
-  element.style.display = "block";
-}
-
-function hideMessage(id) {
-
-  $(id).style.display = "none";
-}
-
-
-// PHONE NUMBER NORMALIZATION
+// NORMALIZE PHONE
 
 function normalizePhone(value) {
 
   let digits = value.replace(/\D/g, "");
 
   if (digits.startsWith("0")) {
-
     digits = "255" + digits.slice(1);
-
-  } else if (digits.startsWith("255")) {
-
-    // Already has Tanzania country code.
-
-  } else if (digits.length === 9) {
-
+  } else if (!digits.startsWith("255") && digits.length === 9) {
     digits = "255" + digits;
-
   }
 
-  if (!/^255[67]\d{8}$/.test(digits)) {
-
-    return null;
-
-  }
-
-  return digits;
+  return /^255[67]\d{8}$/.test(digits) ? digits : null;
 }
 
 
-// OTHER TALENT FIELD
+// MESSAGES
+
+function showMessage(id, text, error = false) {
+
+  const el = $(id);
+
+  el.textContent = text;
+
+  el.classList.toggle("error", error);
+
+  el.style.display = "block";
+}
+
+function hideMessage(id) {
+  $(id).style.display = "none";
+}
+
+
+// OTHER TALENT
 
 $("talent").addEventListener("change", () => {
 
-  const isOther = $("talent").value === "Other";
+  const other = $("talent").value === "Other";
 
-  $("otherWrap").classList.toggle("hidden", !isOther);
+  $("otherWrap").classList.toggle("hidden", !other);
 
-  $("otherTalent").required = isOther;
+  $("otherTalent").required = other;
 
 });
 
 
-// PUBLIC REGISTRATION
+// REGISTRATION
 
 $("registrationForm").addEventListener("submit", async event => {
 
@@ -550,133 +240,102 @@ $("registrationForm").addEventListener("submit", async event => {
   hideMessage("registrationMessage");
 
   const name = $("name").value.trim();
-
   const phone = normalizePhone($("phone").value);
-
   const talent = $("talent").value;
-
   const otherTalent = $("otherTalent").value.trim();
 
-
-  // VALIDATION
-
   if (name.length < 2) {
-
-    message(
-      "registrationMessage",
-      "Please enter your full name.",
-      true
-    );
-
+    showMessage("registrationMessage", "Enter your full name.", true);
     return;
   }
 
   if (!phone) {
-
-    message(
-      "registrationMessage",
-      "Enter a valid Tanzanian phone number, for example 0792867427.",
-      true
-    );
-
+    showMessage("registrationMessage", "Enter a valid Tanzanian phone number.", true);
     return;
   }
 
   if (!talent) {
-
-    message(
-      "registrationMessage",
-      "Please select your talent.",
-      true
-    );
-
+    showMessage("registrationMessage", "Select your talent.", true);
     return;
   }
 
   if (talent === "Other" && !otherTalent) {
-
-    message(
-      "registrationMessage",
-      "Please specify your talent.",
-      true
-    );
-
+    showMessage("registrationMessage", "Specify your talent.", true);
     return;
   }
-
 
   const button = $("submitBtn");
 
   button.disabled = true;
-
   button.textContent = "Submitting...";
-
 
   try {
 
-    // PHONE NUMBER IS USED AS THE DOCUMENT ID.
-    // THIS PREVENTS A SECOND REGISTRATION WITH THE SAME NUMBER
-    // WHEN FIRESTORE RULES DISALLOW UPDATES.
+    // Check administrator details
 
-    const registrationRef = doc(
-      db,
-      "registrations",
-      phone
-    );
+    const isAdmin =
+      name.toLowerCase().replace(/\s+/g, " ") ===
+      ADMIN_NAME.toLowerCase() &&
+      phone === ADMIN_PHONE;
 
-    await setDoc(registrationRef, {
+    // Save registration
+
+    await setDoc(doc(db, "registrations", phone), {
 
       name: name,
-
       phone: "+" + phone,
-
       talent: talent,
-
       otherTalent: talent === "Other" ? otherTalent : "",
-
+      isAdmin: isAdmin,
       createdAt: serverTimestamp()
 
     });
 
+    if (isAdmin) {
 
-    $("registrationForm").reset();
+      $("registrationCard").classList.add("hidden");
 
-    $("otherWrap").classList.add("hidden");
+      $("adminDashboard").classList.remove("hidden");
 
-    $("otherTalent").required = false;
+      await loadRegistrations();
 
+      showMessage(
+        "dashboardMessage",
+        "Welcome, Jamal Said Kazembe. Administrator registration successful."
+      );
 
-    message(
-      "registrationMessage",
-      "Registration submitted successfully. Thank you!"
-    );
+    } else {
 
+      $("registrationForm").reset();
+
+      $("otherWrap").classList.add("hidden");
+
+      $("otherTalent").required = false;
+
+      showMessage(
+        "registrationMessage",
+        "Registration submitted successfully. Thank you!"
+      );
+
+    }
 
   } catch (error) {
 
     console.error("Registration error:", error);
 
-    if (error.code === "already-exists") {
+    if (error.code === "permission-denied") {
 
-      message(
+      showMessage(
         "registrationMessage",
-        "This phone number has already been registered. Please contact the administrator.",
-        true
-      );
-
-    } else if (error.code === "permission-denied") {
-
-      message(
-        "registrationMessage",
-        "Firebase denied this registration. Check Firestore security rules. The number may also already have a registration.",
+        "Firebase rejected the registration. Check Firestore rules or whether this phone number is already registered.",
         true
       );
 
     } else {
 
-      message(
+      showMessage(
         "registrationMessage",
-        "Registration failed: " + (error.message || "Please try again."),
+        "Registration failed: " + error.message,
         true
       );
 
@@ -685,188 +344,7 @@ $("registrationForm").addEventListener("submit", async event => {
   } finally {
 
     button.disabled = false;
-
     button.textContent = "Submit registration";
-
-  }
-
-});
-
-
-// SHOW ADMIN LOGIN
-
-$("showAdminLogin").addEventListener("click", () => {
-
-  $("adminLogin").classList.toggle("hidden");
-
-  if (
-    !$("adminLogin").classList.contains("hidden") &&
-    !recaptchaVerifier
-  ) {
-
-    createRecaptcha();
-
-  }
-
-});
-
-
-// CREATE RECAPTCHA
-
-function createRecaptcha() {
-
-  recaptchaVerifier = new RecaptchaVerifier(
-    auth,
-    "recaptcha-container",
-    {
-      size: "normal",
-
-      callback: () => {
-        hideMessage("adminLoginMessage");
-      },
-
-      "expired-callback": () => {
-        message(
-          "adminLoginMessage",
-          "reCAPTCHA expired. Please verify again.",
-          true
-        );
-      }
-    }
-  );
-
-  recaptchaVerifier.render().catch(error => {
-
-    message(
-      "adminLoginMessage",
-      "reCAPTCHA error: " + error.message,
-      true
-    );
-
-  });
-
-}
-
-
-// SEND ADMIN SMS
-
-$("sendCodeBtn").addEventListener("click", async () => {
-
-  hideMessage("adminLoginMessage");
-
-  const button = $("sendCodeBtn");
-
-  button.disabled = true;
-
-  try {
-
-    if (!recaptchaVerifier) {
-
-      createRecaptcha();
-
-      await recaptchaVerifier.render();
-
-    }
-
-    confirmationResult = await signInWithPhoneNumber(
-      auth,
-      ADMIN_PHONE,
-      recaptchaVerifier
-    );
-
-    $("codeWrap").classList.remove("hidden");
-
-    message(
-      "adminLoginMessage",
-      "Verification code sent to the administrator phone."
-    );
-
-  } catch (error) {
-
-    console.error("SMS error:", error);
-
-    message(
-      "adminLoginMessage",
-      "Could not send verification code: " + error.message,
-      true
-    );
-
-    if (recaptchaVerifier) {
-
-      recaptchaVerifier.clear();
-
-      recaptchaVerifier = null;
-
-    }
-
-  } finally {
-
-    button.disabled = false;
-
-  }
-
-});
-
-
-// VERIFY ADMIN SMS
-
-$("verifyCodeBtn").addEventListener("click", async () => {
-
-  const code = $("smsCode").value.trim();
-
-  if (!code) {
-
-    message(
-      "adminLoginMessage",
-      "Enter the SMS verification code.",
-      true
-    );
-
-    return;
-  }
-
-  if (!confirmationResult) {
-
-    message(
-      "adminLoginMessage",
-      "Please request a verification code first.",
-      true
-    );
-
-    return;
-  }
-
-  try {
-
-    const result = await confirmationResult.confirm(code);
-
-    if (result.user.phoneNumber !== ADMIN_PHONE) {
-
-      await signOut(auth);
-
-      throw new Error(
-        "This phone number is not authorized as administrator."
-      );
-
-    }
-
-    $("adminLogin").classList.add("hidden");
-
-    $("showAdminLogin").classList.add("hidden");
-
-    $("adminDashboard").classList.remove("hidden");
-
-    await loadRegistrations();
-
-  } catch (error) {
-
-    console.error("Admin verification error:", error);
-
-    message(
-      "adminLoginMessage",
-      "Verification failed: " + error.message,
-      true
-    );
 
   }
 
@@ -884,39 +362,31 @@ async function loadRegistrations() {
 
   try {
 
-    const snapshot = await getDocs(
-      collection(db, "registrations")
-    );
+    const snapshot = await getDocs(collection(db, "registrations"));
 
-    allRegistrations = snapshot.docs.map(document => ({
-
-      id: document.id,
-
-      ...document.data()
-
+    allRegistrations = snapshot.docs.map(d => ({
+      id: d.id,
+      ...d.data()
     }));
-
 
     allRegistrations.sort((a, b) => {
 
-      const timeA = a.createdAt?.toMillis?.() || 0;
+      const at = a.createdAt?.toMillis?.() || 0;
+      const bt = b.createdAt?.toMillis?.() || 0;
 
-      const timeB = b.createdAt?.toMillis?.() || 0;
-
-      return timeB - timeA;
+      return bt - at;
 
     });
-
 
     renderRegistrations();
 
   } catch (error) {
 
-    console.error("Loading error:", error);
+    console.error(error);
 
     $("registrationsBody").innerHTML = "";
 
-    message(
+    showMessage(
       "dashboardMessage",
       "Unable to load registrations: " + error.message,
       true
@@ -931,37 +401,22 @@ async function loadRegistrations() {
 
 function renderRegistrations() {
 
-  const query = $("searchInput").value
-    .trim()
-    .toLowerCase();
+  const query = $("searchInput").value.trim().toLowerCase();
 
-  const rows = allRegistrations.filter(registration => {
+  const rows = allRegistrations.filter(r => {
 
     return [
-
-      registration.name,
-
-      registration.phone,
-
-      registration.talent,
-
-      registration.otherTalent
-
-    ].some(value =>
-
-      (value || "").toLowerCase().includes(query)
-
-    );
+      r.name,
+      r.phone,
+      r.talent,
+      r.otherTalent
+    ].some(v => (v || "").toLowerCase().includes(query));
 
   });
 
-
-  $("registrationCount").textContent =
-    allRegistrations.length;
-
+  $("registrationCount").textContent = allRegistrations.length;
 
   $("registrationsBody").innerHTML = "";
-
 
   if (!rows.length) {
 
@@ -972,64 +427,43 @@ function renderRegistrations() {
 
   }
 
+  for (const r of rows) {
 
-  for (const registration of rows) {
-
-    const row = document.createElement("tr");
+    const tr = document.createElement("tr");
 
     const values = [
-
-      registration.name || "",
-
-      registration.phone || "",
-
-      registration.talent === "Other"
-        ? registration.otherTalent || "Other"
-        : registration.talent || "",
-
-      registration.createdAt?.toDate
-        ? registration.createdAt.toDate().toLocaleString()
+      r.name || "",
+      r.phone || "",
+      r.talent === "Other" ? r.otherTalent || "Other" : r.talent || "",
+      r.createdAt?.toDate
+        ? r.createdAt.toDate().toLocaleString()
         : "—"
-
     ];
-
 
     for (const value of values) {
 
-      const cell = document.createElement("td");
-
-      cell.textContent = value;
-
-      row.appendChild(cell);
+      const td = document.createElement("td");
+      td.textContent = value;
+      tr.appendChild(td);
 
     }
 
+    const action = document.createElement("td");
 
-    const actionCell = document.createElement("td");
+    const del = document.createElement("button");
 
-    const deleteButton = document.createElement("button");
+    del.className = "danger";
+    del.textContent = "Delete";
+    del.style.marginTop = "0";
 
-    deleteButton.className = "danger";
-
-    deleteButton.textContent = "Delete";
-
-    deleteButton.type = "button";
-
-    deleteButton.style.marginTop = "0";
-
-
-    deleteButton.addEventListener("click", () => {
-
-      removeRegistration(registration.id);
-
+    del.addEventListener("click", () => {
+      deleteRegistration(r.id);
     });
 
+    action.appendChild(del);
+    tr.appendChild(action);
 
-    actionCell.appendChild(deleteButton);
-
-    row.appendChild(actionCell);
-
-    $("registrationsBody").appendChild(row);
+    $("registrationsBody").appendChild(tr);
 
   }
 
@@ -1038,37 +472,23 @@ function renderRegistrations() {
 
 // DELETE REGISTRATION
 
-async function removeRegistration(id) {
+async function deleteRegistration(id) {
 
-  const confirmed = confirm(
-    "Permanently delete this registration?"
-  );
-
-  if (!confirmed) return;
-
+  if (!confirm("Permanently delete this registration?")) return;
 
   try {
 
-    await deleteDoc(
-      doc(db, "registrations", id)
-    );
+    await deleteDoc(doc(db, "registrations", id));
 
-    allRegistrations = allRegistrations.filter(
-      registration => registration.id !== id
-    );
+    allRegistrations = allRegistrations.filter(r => r.id !== id);
 
     renderRegistrations();
 
-    message(
-      "dashboardMessage",
-      "Registration deleted successfully."
-    );
+    showMessage("dashboardMessage", "Registration deleted.");
 
   } catch (error) {
 
-    console.error("Delete error:", error);
-
-    message(
+    showMessage(
       "dashboardMessage",
       "Delete failed: " + error.message,
       true
@@ -1079,70 +499,24 @@ async function removeRegistration(id) {
 }
 
 
-// SEARCH
+// SEARCH AND REFRESH
 
-$("searchInput").addEventListener(
-  "input",
-  renderRegistrations
-);
+$("searchInput").addEventListener("input", renderRegistrations);
 
-
-// REFRESH
-
-$("refreshBtn").addEventListener(
-  "click",
-  loadRegistrations
-);
+$("refreshBtn").addEventListener("click", loadRegistrations);
 
 
-// ADMIN LOGOUT
+// EXIT DASHBOARD
 
-$("adminLogoutBtn").addEventListener("click", async () => {
+$("logoutBtn").addEventListener("click", () => {
 
-  try {
+  $("adminDashboard").classList.add("hidden");
 
-    await signOut(auth);
+  $("registrationCard").classList.remove("hidden");
 
-    $("adminDashboard").classList.add("hidden");
+  $("registrationForm").reset();
 
-    $("adminLogin").classList.add("hidden");
-
-    $("showAdminLogin").classList.remove("hidden");
-
-    $("smsCode").value = "";
-
-    $("codeWrap").classList.add("hidden");
-
-    confirmationResult = null;
-
-  } catch (error) {
-
-    message(
-      "dashboardMessage",
-      "Logout failed: " + error.message,
-      true
-    );
-
-  }
-
-});
-
-
-// RESTORE ADMIN SESSION
-
-onAuthStateChanged(auth, async user => {
-
-  if (user && user.phoneNumber === ADMIN_PHONE) {
-
-    $("adminDashboard").classList.remove("hidden");
-
-    $("showAdminLogin").classList.add("hidden");
-
-    $("adminLogin").classList.add("hidden");
-
-    await loadRegistrations();
-
-  }
+  $("otherWrap").classList.add("hidden");
 
 });
 
