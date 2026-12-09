@@ -1,30 +1,32 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>University Talent Registration</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#1c2940}
-header{background:#142b50;color:white;text-align:center;padding:32px 15px}
-.container{max-width:850px;margin:30px auto;padding:15px}
-.card{background:white;padding:25px;border-radius:12px;box-shadow:0 5px 25px #0000000c;margin-bottom:18px}
-h2{color:#142b50}
+header{background:#142b50;color:#fff;text-align:center;padding:28px 15px}
+header h1{margin:0 0 8px}
+header p{margin:0}
+.container{max-width:900px;margin:28px auto;padding:15px}
+.card{background:#fff;padding:25px;border-radius:12px;box-shadow:0 5px 25px #0000000c;margin-bottom:18px}
+h2{color:#142b50;margin-top:0}
 label{display:block;margin:16px 0 7px;font-weight:bold}
-input,select{width:100%;padding:13px;border:1px solid #ccd4e0;border-radius:7px;font-size:15px}
-button{padding:13px 16px;border:0;border-radius:7px;cursor:pointer;font-size:15px;font-weight:bold;margin-top:16px}
+input,select{width:100%;padding:13px;border:1px solid #ccd4e0;border-radius:7px;font-size:15px;background:#fff}
+button{padding:12px 16px;border:0;border-radius:7px;cursor:pointer;font-size:15px;font-weight:bold;margin:8px 8px 0 0}
 button:disabled{opacity:.6;cursor:not-allowed}
-.primary{background:#174ea6;color:white}
-.danger{background:#b42332;color:white}
+.primary{background:#174ea6;color:#fff}
+.danger{background:#b42332;color:#fff}
 .secondary{background:#eaf0f9;color:#142b50}
 .full{width:100%}
 .hidden{display:none!important}
-.message{display:none;padding:13px;margin-top:16px;border-radius:7px;background:#e4f7eb;color:#16743a;line-height:1.5}
+.message{padding:13px;margin-top:16px;border-radius:7px;background:#e4f7eb;color:#16743a;line-height:1.5}
 .error{background:#ffe5e5;color:#a00000}
-.stats{background:#f1f5fb;border-radius:8px;padding:14px;margin:16px 0}
+.details{background:#f1f5fb;border-radius:8px;padding:14px;margin:18px 0}
+.details p{margin:10px 0}
+.badge{display:inline-block;background:#e4f7eb;color:#16743a;border-radius:20px;padding:5px 11px;font-weight:bold}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;margin-top:15px}
 th,td{text-align:left;padding:11px;border-bottom:1px solid #e5eaf1;white-space:nowrap}
@@ -33,145 +35,81 @@ th{background:#f1f5fb}
 @media(max-width:600px){.container{margin:14px auto}.card{padding:20px}}
 </style>
 </head>
-
 <body>
-
 <header>
-<h1>University Talent Registration</h1>
-<p>Showcase your talent. Become part of the performance.</p>
+  <h1>University Talent Registration</h1>
+  <p>Showcase your talent. Become part of the performance.</p>
 </header>
 
 <main class="container">
+  <section class="card" id="registrationCard">
+    <h2>Performer Registration</h2>
+    <p>Enter your details and select your talent.</p>
+    <form id="registrationForm">
+      <label for="name">Full name</label>
+      <input id="name" type="text" maxlength="100" autocomplete="name" required placeholder="Enter your full name">
 
-<section class="card" id="registrationCard">
+      <label for="phone">Phone number</label>
+      <input id="phone" type="tel" maxlength="20" autocomplete="tel" required placeholder="e.g. 0792867427">
 
-<h2>Performer Registration</h2>
-<p>Enter your details and select your talent.</p>
+      <label for="talent">Select your talent</label>
+      <select id="talent" required>
+        <option value="">Choose your talent</option>
+        <option>Singing</option><option>Comedy</option><option>Dancing</option>
+        <option>Poetry</option><option>Acting</option><option>Rap</option>
+        <option>Spoken Word</option><option>Instrumental Music</option>
+        <option>Cultural Performance</option><option>Other</option>
+      </select>
 
-<form id="registrationForm">
+      <div id="otherWrap" class="hidden">
+        <label for="otherTalent">Specify your talent</label>
+        <input id="otherTalent" type="text" maxlength="100">
+      </div>
 
-<label for="name">Full name</label>
-<input id="name" type="text" maxlength="100"
-autocomplete="name" required placeholder="Enter your full name">
+      <button class="primary full" id="submitBtn" type="submit">Submit registration</button>
+    </form>
+    <div id="registrationMessage" class="message hidden" role="status"></div>
+  </section>
 
-<label for="phone">Phone number</label>
-<input id="phone" type="tel" maxlength="20"
-autocomplete="tel" required placeholder="e.g. 0792867427">
+  <section class="card hidden" id="successScreen">
+    <h2 style="color:#168044">✓ Successfully Submitted!</h2>
+    <p>Your registration has been saved successfully.</p>
+    <div class="details">
+      <p><strong>Username:</strong> <span id="successName"></span></p>
+      <p><strong>Phone:</strong> <span id="successPhone"></span></p>
+      <p><strong>Talent:</strong> <span id="successTalent"></span></p>
+      <p><strong>Submission status:</strong> <span class="badge" id="successStatus">Submitted</span></p>
+    </div>
+    <button id="editMySubmission" class="primary" type="button">Edit My Submission</button>
+    <button id="deleteMySubmission" class="danger" type="button">Delete My Submission</button>
+    <button id="newRegistrationBtn" class="secondary" type="button">Back to registration</button>
+    <div id="userMessage" class="message hidden" role="status"></div>
+  </section>
 
-<label for="talent">Select your talent</label>
-
-<select id="talent" required>
-<option value="">Choose your talent</option>
-<option>Singing</option>
-<option>Comedy</option>
-<option>Dancing</option>
-<option>Poetry</option>
-<option>Acting</option>
-<option>Rap</option>
-<option>Spoken Word</option>
-<option>Instrumental Music</option>
-<option>Cultural Performance</option>
-<option>Other</option>
-</select>
-
-<div id="otherWrap" class="hidden">
-<label for="otherTalent">Specify your talent</label>
-<input id="otherTalent" maxlength="100">
-</div>
-
-<button class="primary full" id="submitBtn" type="submit">
-Submit registration
-</button>
-
-</form>
-
-<div id="registrationMessage" class="message" role="status"></div>
-
-<div id="successScreen" class="card hidden">
-  <h2 style="color:green;">✓ Successfully Submitted!</h2>
-
-  <p>Your registration has been saved successfully.</p>
-
-  <div class="stats">
-    <p><strong>Username:</strong> <span id="successName"></span></p>
-    <p><strong>Phone:</strong> <span id="successPhone"></span></p>
-    <p><strong>Talent:</strong> <span id="successTalent"></span></p>
-    <p><strong>Status:</strong> <span id="successStatus">Submitted</span></p>
-  </div>
-
-  <button id="editMySubmission" class="primary">Edit My Submission</button>
-  <button id="deleteMySubmission" class="danger">Delete My Submission</button>
-</div>
-
-</section>
-
-
-<!-- ADMIN DASHBOARD -->
-
-<section class="card hidden" id="adminDashboard">
-
-<h2>Administrator Dashboard</h2>
-
-<p>Welcome, Jamal Said Kazembe.</p>
-
-<button class="secondary" id="refreshBtn" type="button">
-Refresh registrations
-</button>
-
-<button class="danger" id="logoutBtn" type="button">
-Exit dashboard
-</button>
-
-<div class="stats">
-<strong id="registrationCount">0</strong>
-total registrations
-</div>
-
-<input id="searchInput" type="search"
-placeholder="Search by name, phone or talent">
-
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>Name</th>
-<th>Phone</th>
-<th>Talent</th>
-<th>Registered</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody id="registrationsBody"></tbody>
-</table>
-</div>
-
-<div id="dashboardMessage" class="message" role="status"></div>
-
-</section>
-
-<div class="footer">University Talent Registration</div>
-
+  <section class="card hidden" id="adminDashboard">
+    <h2>Administrator Dashboard</h2>
+    <p>Welcome, Jamal Said Kazembe.</p>
+    <button class="secondary" id="refreshBtn" type="button">Refresh registrations</button>
+    <button class="danger" id="logoutBtn" type="button">Exit dashboard</button>
+    <div class="details"><strong id="registrationCount">0</strong> total registrations</div>
+    <input id="searchInput" type="search" placeholder="Search by name, phone or talent">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Username</th><th>Phone</th><th>Talent</th><th>Status</th><th>Registered</th><th>Actions</th></tr></thead>
+        <tbody id="registrationsBody"></tbody>
+      </table>
+    </div>
+    <div id="dashboardMessage" class="message hidden" role="status"></div>
+  </section>
+  <div class="footer">University Talent Registration</div>
 </main>
 
-
 <script type="module">
-
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import {
-getFirestore,
-doc,
-setDoc,
-getDocs,
-collection,
-deleteDoc,
-serverTimestamp
-}
-from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-
-
-// FIREBASE CONFIGURATION
+  getFirestore, doc, setDoc, getDocs, getDoc, updateDoc,
+  collection, deleteDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAGYva9Y7VhynSlcclsZYAsAYL4kDExM2U",
@@ -183,376 +121,239 @@ const firebaseConfig = {
   measurementId: "G-7RFY4ZX0T0"
 };
 
-
-// ADMIN DETAILS
-
 const ADMIN_NAME = "Jamal Said Kazembe";
 const ADMIN_PHONE = "255792867427";
-
-
-// INITIALIZE FIREBASE
-
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-
 const $ = id => document.getElementById(id);
-
 let allRegistrations = [];
-
-
-// NORMALIZE PHONE
+let currentUserDocId = localStorage.getItem("talentRegistrationDocId") || "";
 
 function normalizePhone(value) {
-
-  let digits = value.replace(/\D/g, "");
-
-  if (digits.startsWith("0")) {
-    digits = "255" + digits.slice(1);
-  } else if (!digits.startsWith("255") && digits.length === 9) {
-    digits = "255" + digits;
-  }
-
+  let digits = String(value || "").replace(/\D/g, "");
+  if (digits.startsWith("0")) digits = "255" + digits.slice(1);
+  else if (!digits.startsWith("255") && digits.length === 9) digits = "255" + digits;
   return /^255[67]\d{8}$/.test(digits) ? digits : null;
 }
-
-
-// MESSAGES
-
-function showMessage(id, text, error = false) {
-
+function showMessage(id, text, isError=false) {
   const el = $(id);
-
   el.textContent = text;
-
-  el.classList.toggle("error", error);
-
-  el.style.display = "block";
+  el.classList.remove("hidden");
+  el.classList.toggle("error", isError);
 }
-
 function hideMessage(id) {
-  $(id).style.display = "none";
+  $(id).classList.add("hidden");
+  $(id).classList.remove("error");
 }
-
-
-// OTHER TALENT
-
+function showSuccess(data) {
+  $("registrationCard").classList.add("hidden");
+  $("adminDashboard").classList.add("hidden");
+  $("successScreen").classList.remove("hidden");
+  $("successName").textContent = data.name || "";
+  $("successPhone").textContent = data.phone || "";
+  $("successTalent").textContent = data.talent === "Other" ? (data.otherTalent || "Other") : (data.talent || "");
+  $("successStatus").textContent = data.status || "Submitted";
+  hideMessage("userMessage");
+}
+function showRegistration() {
+  $("successScreen").classList.add("hidden");
+  $("adminDashboard").classList.add("hidden");
+  $("registrationCard").classList.remove("hidden");
+}
 $("talent").addEventListener("change", () => {
-
-  const other = $("talent").value === "Other";
-
-  $("otherWrap").classList.toggle("hidden", !other);
-
-  $("otherTalent").required = other;
-
+  const isOther = $("talent").value === "Other";
+  $("otherWrap").classList.toggle("hidden", !isOther);
+  $("otherTalent").required = isOther;
 });
 
-
-// REGISTRATION
-
 $("registrationForm").addEventListener("submit", async event => {
-
   event.preventDefault();
-
   hideMessage("registrationMessage");
-
   const name = $("name").value.trim();
   const phone = normalizePhone($("phone").value);
   const talent = $("talent").value;
   const otherTalent = $("otherTalent").value.trim();
 
-  if (name.length < 2) {
-    showMessage("registrationMessage", "Enter your full name.", true);
-    return;
-  }
-
-  if (!phone) {
-    showMessage("registrationMessage", "Enter a valid Tanzanian phone number.", true);
-    return;
-  }
-
-  if (!talent) {
-    showMessage("registrationMessage", "Select your talent.", true);
-    return;
-  }
-
-  if (talent === "Other" && !otherTalent) {
-    showMessage("registrationMessage", "Specify your talent.", true);
-    return;
-  }
+  if (name.length < 2) return showMessage("registrationMessage", "Enter your full name.", true);
+  if (!phone) return showMessage("registrationMessage", "Enter a valid Tanzanian phone number.", true);
+  if (!talent) return showMessage("registrationMessage", "Select your talent.", true);
+  if (talent === "Other" && !otherTalent) return showMessage("registrationMessage", "Specify your talent.", true);
 
   const button = $("submitBtn");
-
   button.disabled = true;
   button.textContent = "Submitting...";
 
   try {
+    const isAdmin = name.toLowerCase().replace(/\s+/g, " ") === ADMIN_NAME.toLowerCase()
+      && phone === ADMIN_PHONE;
 
-    // Check administrator details
-
-    const isAdmin =
-      name.toLowerCase().replace(/\s+/g, " ") ===
-      ADMIN_NAME.toLowerCase() &&
-      phone === ADMIN_PHONE;
-
-    // Save registration
-
-    await setDoc(doc(db, "registrations", phone), 
-
-// SEARCH AND REFRESH
-
-$("searchInput").addEventListener("input", renderRegistrations);
-
-$("refreshBtn").addEventListener("click", loadRegistrations);
-
-
-    {
-
-      name: name,
+    const registration = {
+      name,
       phone: "+" + phone,
-      talent: talent,
+      talent,
       otherTalent: talent === "Other" ? otherTalent : "",
-      isAdmin: isAdmin,
-      createdAt: serverTimestamp()
+      status: "Submitted",
+      isAdmin,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    };
 
-    });
+    await setDoc(doc(db, "registrations", phone), registration);
+    currentUserDocId = phone;
+    localStorage.setItem("talentRegistrationDocId", phone);
 
     if (isAdmin) {
-
       $("registrationCard").classList.add("hidden");
-
+      $("successScreen").classList.add("hidden");
       $("adminDashboard").classList.remove("hidden");
-
       await loadRegistrations();
-
-      showMessage(
-        "dashboardMessage",
-        "Welcome, Jamal Said Kazembe. Administrator registration successful."
-      );
-
     } else {
-
       $("registrationForm").reset();
-
       $("otherWrap").classList.add("hidden");
-
       $("otherTalent").required = false;
-
-      showMessage(
-        "registrationMessage",
-        "Registration submitted successfully. Thank you!"
-      );
-
+      showSuccess(registration);
     }
-
   } catch (error) {
-
     console.error("Registration error:", error);
-
-    if (error.code === "permission-denied") {
-
-      showMessage(
-        "registrationMessage",
-        "Firebase rejected the registration. Check Firestore rules or whether this phone number is already registered.",
-        true
-      );
-
-    } else {
-
-      showMessage(
-        "registrationMessage",
-        "Registration failed: " + error.message,
-        true
-      );
-
-    }
-
+    const message = error.code === "permission-denied"
+      ? "Firebase denied this action. Check your Firestore Security Rules."
+      : "Registration failed: " + error.message;
+    showMessage("registrationMessage", message, true);
   } finally {
-
     button.disabled = false;
     button.textContent = "Submit registration";
-
   }
-
 });
 
-
-// LOAD REGISTRATIONS
+// The user's last submitted record can be reopened in this browser.
+$("editMySubmission").addEventListener("click", async () => {
+  if (!currentUserDocId) return showMessage("userMessage", "No saved submission was found in this browser.", true);
+  try {
+    const snap = await getDoc(doc(db, "registrations", currentUserDocId));
+    if (!snap.exists()) return showMessage("userMessage", "This submission no longer exists.", true);
+    const data = snap.data();
+    const newName = prompt("Edit your username:", data.name || "");
+    if (newName === null) return;
+    const newPhoneRaw = prompt("Edit your phone number:", data.phone || "");
+    if (newPhoneRaw === null) return;
+    const newPhone = normalizePhone(newPhoneRaw);
+    if (!newPhone) return showMessage("userMessage", "Enter a valid Tanzanian phone number.", true);
+    const newTalent = prompt("Edit your talent:", data.talent || "");
+    if (newTalent === null || !newTalent.trim()) return;
+    await updateDoc(doc(db, "registrations", currentUserDocId), {
+      name: newName.trim(),
+      phone: "+" + newPhone,
+      talent: newTalent.trim(),
+      updatedAt: serverTimestamp()
+    });
+    showSuccess({...data, name:newName.trim(), phone:"+"+newPhone, talent:newTalent.trim()});
+    showMessage("userMessage", "Your submission has been updated.");
+  } catch (error) {
+    showMessage("userMessage", "Could not update submission: " + error.message, true);
+  }
+});
+$("deleteMySubmission").addEventListener("click", async () => {
+  if (!currentUserDocId) return showMessage("userMessage", "No saved submission was found in this browser.", true);
+  if (!confirm("Delete your submission permanently?")) return;
+  try {
+    await deleteDoc(doc(db, "registrations", currentUserDocId));
+    localStorage.removeItem("talentRegistrationDocId");
+    currentUserDocId = "";
+    $("successScreen").classList.add("hidden");
+    $("registrationCard").classList.remove("hidden");
+    showMessage("registrationMessage", "Your submission has been deleted.");
+  } catch (error) {
+    showMessage("userMessage", "Could not delete submission: " + error.message, true);
+  }
+});
+$("newRegistrationBtn").addEventListener("click", showRegistration);
 
 async function loadRegistrations() {
-
   hideMessage("dashboardMessage");
-
-  $("registrationsBody").innerHTML =
-    "<tr><td colspan='5'>Loading registrations...</td></tr>";
-
+  $("registrationsBody").innerHTML = "<tr><td colspan='6'>Loading registrations...</td></tr>";
   try {
-
     const snapshot = await getDocs(collection(db, "registrations"));
-
-    allRegistrations = snapshot.docs.map(d => ({
-      id: d.id,
-      ...d.data()
-    }));
-
-    allRegistrations.sort((a, b) => {
-
-      const at = a.createdAt?.toMillis?.() || 0;
-      const bt = b.createdAt?.toMillis?.() || 0;
-
-      return bt - at;
-
-    });
-
+    allRegistrations = snapshot.docs.map(item => ({id:item.id, ...item.data()}));
+    allRegistrations.sort((a,b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
     renderRegistrations();
-
   } catch (error) {
-
-    console.error(error);
-
     $("registrationsBody").innerHTML = "";
-
-    showMessage(
-      "dashboardMessage",
-      "Unable to load registrations: " + error.message,
-      true
-    );
-
+    showMessage("dashboardMessage", "Unable to load registrations: " + error.message, true);
   }
-
 }
-
-function displaySuccess(name, phone, talent) {
-
-  document.getElementById("registrationCard").classList.add("hidden");
-
-  document.getElementById("successScreen").classList.remove("hidden");
-
-  document.getElementById("successName").textContent = name;
-  document.getElementById("successPhone").textContent = phone;
-  document.getElementById("successTalent").textContent = talent;
-  document.getElementById("successStatus").textContent = "Submitted";
-}
-
-// DISPLAY REGISTRATIONS
-
 function renderRegistrations() {
-
-  const query = $("searchInput").value.trim().toLowerCase();
-
-  const rows = allRegistrations.filter(r => {
-
-    return [
-      r.name,
-      r.phone,
-      r.talent,
-      r.otherTalent
-    ].some(v => (v || "").toLowerCase().includes(query));
-
-  });
-
+  const q = $("searchInput").value.trim().toLowerCase();
+  const rows = allRegistrations.filter(r => [r.name,r.phone,r.talent,r.otherTalent,r.status]
+    .some(v => String(v || "").toLowerCase().includes(q)));
   $("registrationCount").textContent = allRegistrations.length;
-
   $("registrationsBody").innerHTML = "";
-
   if (!rows.length) {
-
-    $("registrationsBody").innerHTML =
-      "<tr><td colspan='5'>No registrations found.</td></tr>";
-
+    $("registrationsBody").innerHTML = "<tr><td colspan='6'>No registrations found.</td></tr>";
     return;
-
   }
-
-  for (const r of rows) {
-
+  rows.forEach(r => {
     const tr = document.createElement("tr");
-
-    const values = [
-      r.name || "",
-      r.phone || "",
-      r.talent === "Other" ? r.otherTalent || "Other" : r.talent || "",
-      r.createdAt?.toDate
-        ? r.createdAt.toDate().toLocaleString()
-        : "—"
-    ];
-
-    for (const value of values) {
-
+    [r.name || "", r.phone || "", r.talent === "Other" ? (r.otherTalent || "Other") : (r.talent || ""),
+      r.status || "Submitted", r.createdAt?.toDate ? r.createdAt.toDate().toLocaleString() : "—"
+    ].forEach(value => {
       const td = document.createElement("td");
       td.textContent = value;
       tr.appendChild(td);
-
-    }
-
-    const action = document.createElement("td");
-
+    });
+    const actions = document.createElement("td");
+    const edit = document.createElement("button");
+    edit.className = "primary";
+    edit.textContent = "Edit";
+    edit.addEventListener("click", () => editAnyRegistration(r));
     const del = document.createElement("button");
-
     del.className = "danger";
     del.textContent = "Delete";
-    del.style.marginTop = "0";
-
-    del.addEventListener("click", () => {
-      deleteRegistration(r.id);
-    });
-
-    action.appendChild(del);
-    tr.appendChild(action);
-
+    del.addEventListener("click", () => deleteAnyRegistration(r.id));
+    actions.append(edit, del);
+    tr.appendChild(actions);
     $("registrationsBody").appendChild(tr);
-
-  }
-
+  });
 }
-
-
-// DELETE REGISTRATION
-
-async function deleteRegistration(id) {
-
-  if (!confirm("Permanently delete this registration?")) return;
-
+async function editAnyRegistration(r) {
+  const name = prompt("Edit username:", r.name || "");
+  if (name === null) return;
+  const phoneRaw = prompt("Edit phone number:", r.phone || "");
+  if (phoneRaw === null) return;
+  const phone = normalizePhone(phoneRaw);
+  if (!phone) return showMessage("dashboardMessage", "Enter a valid Tanzanian phone number.", true);
+  const talent = prompt("Edit talent:", r.talent || "");
+  if (talent === null || !talent.trim()) return;
+  const status = prompt("Submission status (Submitted, Approved, Rejected):", r.status || "Submitted");
+  if (status === null) return;
   try {
-
-    await deleteDoc(doc(db, "registrations", id));
-
-    allRegistrations = allRegistrations.filter(r => r.id !== id);
-
-    renderRegistrations();
-
-    showMessage("dashboardMessage", "Registration deleted.");
-
+    await updateDoc(doc(db, "registrations", r.id), {
+      name:name.trim(), phone:"+"+phone, talent:talent.trim(),
+      status:status.trim(), updatedAt:serverTimestamp()
+    });
+    showMessage("dashboardMessage", "Registration updated.");
+    await loadRegistrations();
   } catch (error) {
-
-    showMessage(
-      "dashboardMessage",
-      "Delete failed: " + error.message,
-      true
-    );
-
+    showMessage("dashboardMessage", "Update failed: " + error.message, true);
   }
-
 }
-displaySuccess(
-  name,
-  "+" + phone,
-  talent === "Other" ? otherTalent : talent
-);
-// EXIT DASHBOARD
-
+async function deleteAnyRegistration(id) {
+  if (!confirm("Permanently delete this registration?")) return;
+  try {
+    await deleteDoc(doc(db, "registrations", id));
+    showMessage("dashboardMessage", "Registration deleted.");
+    await loadRegistrations();
+  } catch (error) {
+    showMessage("dashboardMessage", "Delete failed: " + error.message, true);
+  }
+}
+$("searchInput").addEventListener("input", renderRegistrations);
+$("refreshBtn").addEventListener("click", loadRegistrations);
 $("logoutBtn").addEventListener("click", () => {
-
   $("adminDashboard").classList.add("hidden");
-
   $("registrationCard").classList.remove("hidden");
-
   $("registrationForm").reset();
-
   $("otherWrap").classList.add("hidden");
-
 });
-
 </script>
-
 </body>
 </html>
