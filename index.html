@@ -296,7 +296,16 @@ $("registrationForm").addEventListener("submit", async event => {
 
     // Save registration
 
-    await setDoc(doc(db, "registrations", phone), {
+    await setDoc(doc(db, "registrations", phone), 
+
+// SEARCH AND REFRESH
+
+$("searchInput").addEventListener("input", renderRegistrations);
+
+$("refreshBtn").addEventListener("click", loadRegistrations);
+
+
+    {
 
       name: name,
       phone: "+" + phone,
@@ -529,14 +538,6 @@ displaySuccess(
   "+" + phone,
   talent === "Other" ? otherTalent : talent
 );
-
-// SEARCH AND REFRESH
-
-$("searchInput").addEventListener("input", renderRegistrations);
-
-$("refreshBtn").addEventListener("click", loadRegistrations);
-
-
 // EXIT DASHBOARD
 
 $("logoutBtn").addEventListener("click", () => {
